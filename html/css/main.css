@@ -1,0 +1,208 @@
+/* ===========================
+   ESTILO GERAL
+=========================== */
+body {
+    margin: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+header {
+    background: linear-gradient(to bottom, #003726, #002b1e);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3.2rem;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+header p {
+    margin-top: 15px;
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+/* ===========================
+   SEÇÃO DE SERVIÇOS
+=========================== */
+.servicos {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.servicos h2 {
+    font-size: 2.4rem;
+    font-family: 'Playfair Display', serif;
+    color: #003726;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.17);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #003726;
+}
+
+/* ===========================
+   SEÇÃO DE INFORMAÇÕES
+=========================== */
+.informacoes {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.informacoes h2 {
+    font-size: 2.4rem;
+    font-family: 'Playfair Display', serif;
+    color: #003726;
+    margin-bottom: 30px;
+}
+
+.paragrafos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* CARD DE INFORMAÇÃO COM IMAGEM */
+.paragrafo {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.paragrafo img {
+    width: 320px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.paragrafo .texto {
+    flex: 1;
+    text-align: justify;     /* deixa o texto retinho dos dois lados */
+    line-height: 1.6;        /* suaviza e cria bloco visual mais bonito */
+}
+
+.paragrafo h3 {
+    text-align: left;        /* mantém o título alinhado corretamente */
+}
+
+.paragrafo p {
+    margin: 0;
+    text-align: justify;     /* reforça o alinhamento */
+}
+
+
+.paragrafo .texto h3 {
+    margin-top: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #003726;
+}
+
+.paragrafo .texto p {
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-link .card {
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.card-link .card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===========================
+   RESPONSIVIDADE
+=========================== */
+@media (max-width: 750px) {
+    .paragrafo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .paragrafo img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ===========================
+   BOTÃO WHATSAPP
+=========================== */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    z-index: 1000;
+    transition: 0.2s ease;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.08);
+}
+
+.whatsapp-btn img {
+    width: 38px;
+}

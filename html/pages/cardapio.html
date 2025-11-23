@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitar Orçamento</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <style>
+        /* Container no estilo do seu site */
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.4rem;
+            font-family: 'Playfair Display', serif;
+            color: #003726;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            background: #003726;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            background: #002b1e;
+        }
+
+        /* Card gerado */
+        #cardResumo {
+            padding: 25px;
+            margin-top: 30px;
+            background: #fafafa;
+            border-radius: 15px;
+            border: 2px solid #e5e5e5;
+        }
+
+        /* Botão Menu */
+        .menu-btn {
+            display: inline-block;
+            background: #003726;
+            padding: 14px 30px;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px;
+            transition: 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            background: #002b1e;
+            transform: scale(1.03);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BOTÃO MENU -->
+    <a href="/html/main.html" class="menu-btn">Menu</a>
+
+    <div class="container">
+        <h2>Solicitar Orçamento</h2>
+
+        <label>Valor que deseja gastar</label>
+        <input type="number" id="valor" placeholder="Ex: 1500">
+
+        <label>Tipo de festa</label>
+        <select id="tipo">
+            <option value="">Selecione...</option>
+            <option>Casamento</option>
+            <option>Aniversário</option>
+            <option>Infantil</option>
+            <option>Chá Revelação</option>
+            <option>Corporativo</option>
+            <option>Outro</option>
+        </select>
+
+        <label>Quantidade de convidados</label>
+        <input type="number" id="convidados" placeholder="Ex: 50">
+
+        <label>Local do evento</label>
+        <input type="text" id="local" placeholder="Ex: Salão Tropical, Manaus">
+
+        <label>Data do evento</label>
+        <input type="date" id="data">
+
+        <label>Observações (opcional)</label>
+        <textarea id="obs" rows="4" placeholder="Alguma preferência, alergia, estilo de comida..."></textarea>
+
+        <button onclick="gerarImagem()">Gerar Orçamento</button>
+
+        <div id="cardResumo" style="display:none;"></div>
+    </div>
+
+    <script>
+        function gerarImagem() {
+            const valor = document.getElementById("valor").value;
+            const tipo = document.getElementById("tipo").value;
+            const convidados = document.getElementById("convidados").value;
+            const local = document.getElementById("local").value;
+            const data = document.getElementById("data").value;
+            const obs = document.getElementById("obs").value;
+
+            if (!valor || !tipo || !convidados || !local || !data) {
+                alert("Preencha todos os campos obrigatórios!");
+                return;
+            }
+
+            const resumo = `
+                <h2>Orçamento do Evento</h2>
+                <p><strong>Valor estimado:</strong> R$ ${valor}</p>
+                <p><strong>Tipo de festa:</strong> ${tipo}</p>
+                <p><strong>Convidados:</strong> ${convidados}</p>
+                <p><strong>Local:</strong> ${local}</p>
+                <p><strong>Data:</strong> ${data}</p>
+                ${obs ? `<p><strong>Observações:</strong> ${obs}</p>` : ""}
+            `;
+
+            const card = document.getElementById("cardResumo");
+            card.innerHTML = resumo;
+            card.style.display = "block";
+
+            html2canvas(card).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "orcamento.png";
+                link.href = canvas.toDataURL();
+                link.click();
+
+                const mensagem = `
+Olá! Gostaria de solicitar um orçamento:
+
+• Tipo de festa: ${tipo}
+• Convidados: ${convidados}
+• Valor estimado: R$ ${valor}
+• Local: ${local}
+• Data: ${data}
+${obs ? "• Observações: " + obs : ""}
+
+(O orçamento visual foi baixado como imagem e está anexado)
+                `;
+
+                const numero = "+553187320584";
+                const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+                window.open(url, "_blank");
+            });
+        }
+    </script>
+
+</body>
+</html>
